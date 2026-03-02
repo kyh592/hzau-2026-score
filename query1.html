@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- 关键：移动端视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>华中农业大学 2026 考研初试查询</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            -webkit-tap-highlight-color: transparent; /* 去掉移动端点击灰色背景 */
+        }
+
+        body {
+            background: linear-gradient(145deg, #ecf7e9 0%, #d4e6cf 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .query-card {
+            max-width: 700px;
+            width: 100%;
+            background: #ffffffF2;
+            backdrop-filter: blur(6px);
+            border-radius: 40px; /* 移动端稍微减小圆角 */
+            box-shadow: 0 20px 40px rgba(40, 85, 40, 0.25);
+            padding: 30px 24px 40px 24px; /* 移动端减小内边距 */
+            border: 1px solid #bcddb4;
+            transition: all 0.2s;
+        }
+
+        /* 针对小屏幕的优化 */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .query-card {
+                padding: 20px 18px 30px 18px;
+                border-radius: 32px;
+            }
+        }
+
+        .logo-area h1 {
+            font-size: clamp(1.5rem, 6vw, 2.1rem); /* 响应式字体 */
+            font-weight: 650;
+            color: #1b4f1b;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px #d0e8cc;
+            border-bottom: 3px solid #9ac791;
+            padding-bottom: 16px;
+            text-align: center;
+            word-break: break-word; /* 防止长单词溢出 */
+        }
+
+        .usage-panel {
+            background: #f2fdf0;
+            border-radius: 28px;
+            padding: 20px 18px; /* 移动端减小内边距 */
+            margin: 20px 0 24px 0;
+            border-left: 8px solid #2a7a2a;
+            box-shadow: inset 0 2px 12px white, 0 8px 16px rgba(60, 100, 60, 0.15);
+        }
+
+        @media (max-width: 480px) {
+            .usage-panel {
+                padding: 16px 14px;
+                border-left-width: 6px;
+            }
+        }
+
+        .usage-panel h2 {
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            color: #1b581b;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .usage-list li {
+            margin-bottom: 16px;
+            font-size: clamp(0.9rem, 4vw, 1.04rem);
+            color: #1c401c;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .badge {
+            background: #256d25;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 60px;
+            white-space: nowrap;
+            flex-shrink: 0; /* 防止badge被压缩 */
+            box-shadow: 0 4px 8px rgba(0, 30, 0, 0.2);
+        }
+
+        .time-chip {
+            background: #154915;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 10px;
+            border: 1px solid #8ac282;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .form-header {
+            font-size: clamp(1.3rem, 5.5vw, 1.7rem);
+            font-weight: 550;
+            color: #154715;
+            margin: 28px 0 18px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px dashed #b1dcab;
+            padding-bottom: 10px;
+            flex-wrap: wrap; /* 移动端换行 */
+            gap: 8px;
+        }
+
+        .form-header span {
+            background: #e4f3e0;
+            padding: 4px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #1d621d;
+            white-space: nowrap;
+        }
+
+        .input-unit {
+            margin-bottom: 22px;
+        }
+
+        .input-unit label {
+            font-size: 1rem;
+            font-weight: 560;
+            color: #1b521b;
+            margin-bottom: 6px;
+            margin-left: 10px;
+            display: block;
+        }
+
+        .input-unit input {
+            width: 100%;
+            padding: 16px 22px; /* 移动端减小内边距 */
+            font-size: 1rem;
+            background: #ffffff;
+            border: 2px solid #c2e0bb;
+            border-radius: 50px;
+            outline: none;
+            transition: 0.2s;
+            color: #1c421c;
+            box-shadow: 0 4px 10px rgba(90, 140, 90, 0.1);
+            -webkit-appearance: none; /* 去掉iOS默认样式 */
+            appearance: none;
+        }
+
+        /* 移动端输入框优化 */
+        @media (max-width: 480px) {
+            .input-unit input {
+                padding: 14px 18px;
+                font-size: 16px; /* 防止iOS自动缩放 */
+            }
+        }
+
+        .input-unit input:focus {
+            border-color: #2e9e2e;
+            box-shadow: 0 8px 18px rgba(50, 130, 50, 0.25);
+            background: #fdfffd;
+        }
+
+        .action-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 35px 0 18px;
+        }
+
+        .real-btn {
+            background: #1d6e1d;
+            border: none;
+            color: white;
+            font-size: clamp(1.3rem, 6vw, 1.7rem);
+            font-weight: 600;
+            padding: 16px 30px; /* 移动端减小水平内边距 */
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 15px 25px -5px #216321, 0 4px 10px #0f3f0f;
+            transition: all 0.1s;
+            letter-spacing: 2px;
+            border: 1px solid #abdba5;
+            width: 100%;
+            max-width: 360px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            -webkit-touch-callout: none; /* 禁止长按菜单 */
+        }
+
+        .real-btn:hover {
+            background: #1b851b;
+            transform: scale(1.02);
+        }
+
+        .real-btn:active {
+            background: #115511;
+            transform: scale(0.98);
+        }
+
+        .footnote {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #557e52;
+            background: #eaf7e7;
+            padding: 10px 14px;
+            border-radius: 50px;
+            border: 1px solid #b3dcac;
+            word-break: break-word;
+        }
+
+        .footnote a {
+            color: #175217;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 2px dotted #7eb077;
+            padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        /* 优化点击区域 */
+        .badge, .real-btn, .footnote a {
+            touch-action: manipulation;
+        }
+
+        /* 防止iOS下圆角变形 */
+        input, button {
+            border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="query-card">
+        <div class="logo-area">
+            <h1>🌾 华中农业大学<br>2026年硕士研究生招生考试<br>初试成绩查询系统</h1>
+        </div>
+
+        <div class="usage-panel">
+            <h2>系统使用说明</h2>
+            <ul class="usage-list">
+                <li><span class="badge">1</span> 请输入完整的身份证号码、姓名。否则将无法查询到相关信息。</li>
+                <li><span class="badge">2</span> 查询结束后，应及时关闭本页面，避免个人信息的泄露。</li>
+                <li><span class="badge">3</span> 系统开启时间为：2026-02-28 09:00:00 至 2026-06-30 23:59:59</li>
+            </ul>
+            <div class="time-chip">⏱️ 开放中 · 2026.02.28 — 2026.06.30</div>
+        </div>
+
+        <div class="form-header">
+            查询信息填写
+            <span>必填</span>
+        </div>
+
+        <div class="input-unit">
+            <label>📌 证件号码</label>
+            <input type="text" id="idNumber" placeholder="例如 420106199801011234" maxlength="18" inputmode="numeric" pattern="[0-9]*">
+        </div>
+
+        <div class="input-unit">
+            <label>✒️ 姓名</label>
+            <input type="text" id="fullName" placeholder="请输入真实姓名" maxlength="30" inputmode="text">
+        </div>
+
+        <div class="action-wrap">
+            <button class="real-btn" id="queryBtn">查 询</button>
+        </div>
+
+        <div class="footnote">
+            ⚡ 点击查询将跳转至成绩公告图片页<br>
+            <a href="#" id="directImageLink" target="_blank">📷 直接查看图片</a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 获取当前页面的URL路径，用于构建相对路径
+            const currentPath = window.location.pathname;
+            const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+            
+            // 构建第二个网页的URL（image.html）
+            // 如果当前是在文件系统中，使用相对路径；如果在服务器上，同样适用
+            const imagePageUrl = currentDir + 'image.html';
+            
+            // 同时也保留直接图片链接作为备用
+            const directImageUrl = "https://pub-141831e61e69445289222976a15b6fb3.r2.dev/Image_to_url_V2/-----2026-03-02-173906-imagetourl.cloud-1772444500318-01coy5.png";
+
+            const queryBtn = document.getElementById('queryBtn');
+            const directLink = document.getElementById('directImageLink');
+
+            // 设置辅助链接地址（使用本地image.html）
+            directLink.href = imagePageUrl;
+
+            queryBtn.addEventListener('click', function(e) {
+                e.preventDefault(); // 防止任何默认行为
+                
+                const idVal = document.getElementById('idNumber').value.trim();
+                const nameVal = document.getElementById('fullName').value.trim();
+
+                if (idVal === '' || nameVal === '') {
+                    alert('请填写完整的身份证号码和姓名');
+                    return; // 不跳转，要求填写完整
+                }
+
+                // 身份证简单验证（18位）
+                if (idVal.length !== 18) {
+                    alert('请输入18位完整的身份证号码');
+                    return;
+                }
+
+                // 在新标签页打开第二个网页
+                window.open(imagePageUrl, '_blank');
+            });
+
+            // 为输入框添加回车触发查询
+            document.getElementById('fullName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    queryBtn.click();
+                }
+            });
+            
+            document.getElementById('idNumber').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('fullName').focus();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
